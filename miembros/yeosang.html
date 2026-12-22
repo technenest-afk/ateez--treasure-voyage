@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeosang · ATEEZ Treasure Voyage</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600&family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c0b;
+      --surface: #101816;
+      --accent: #8fb8a8;
+      --accent-soft: rgba(143, 184, 168, 0.15);
+      --border: rgba(143, 184, 168, 0.45);
+      --font-display: 'Cinzel', Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(circle at 80% 12%, var(--accent-soft), transparent 45%);
+      color: #f4efe6;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 9, 11, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .back-link {
+      color: var(--accent); text-decoration: none; font-family: 'Oswald', sans-serif;
+      letter-spacing: 2px; text-transform: uppercase; font-size: 0.92rem;
+    }
+    .member-switcher { display: flex; gap: 6px; flex-wrap: wrap; }
+    .member-pill {
+      text-decoration: none; color: #b4aba0; font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 5px 10px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .member-pill.active, .member-pill:hover {
+      color: #09090b; background: var(--accent); border-color: var(--accent);
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 48px 24px 80px; }
+    .profile-hero {
+      display: grid; grid-template-columns: 360px 1fr; gap: 36px; align-items: stretch;
+      background: var(--surface); border-color: var(--border); border-style: solid; border-width: 1px;
+      padding: 28px; margin-bottom: 44px;
+    }
+    .portrait-box { overflow: hidden; background: #09090b; border: 1px solid var(--border); }
+    .portrait-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .kicker { font-family: 'Space Mono', monospace; font-size: 0.74rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 4.6rem); font-weight: 400; letter-spacing: 2px; line-height: 1.05; margin: 6px 0; }
+    .full-name { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: #b4aba0; margin-bottom: 18px; }
+    .quote { font-family: 'Cinzel', Georgia, serif; font-size: 1.05rem; color: var(--accent); border-left: 2px solid var(--accent); padding-left: 16px; margin-bottom: 22px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+    .meta-grid label { display: block; font-family: 'Space Mono', monospace; font-size: 0.66rem; color: #8c847a; text-transform: uppercase; }
+    .meta-grid span { font-size: 0.94rem; }
+    .bio { color: #d8d0c5; font-size: 0.98rem; }
+
+    h2 { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; letter-spacing: 2px; margin-bottom: 18px; color: var(--accent); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 44px; }
+    .gallery-item { background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+    .gallery-item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center; display: block; }
+    .gallery-item figcaption { padding: 12px 14px; font-family: 'Space Mono', monospace; font-size: 0.72rem; color: #b4aba0; }
+
+    .facts-panel { background: var(--surface); border-color: var(--border); border-style: solid; border-width: 1px; padding: 28px; margin-bottom: 36px; }
+    .facts-panel ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; }
+    .facts-panel li { padding-left: 16px; position: relative; color: #d8d0c5; font-size: 0.94rem; }
+    .facts-panel li::before { content: "✦"; position: absolute; left: 0; color: var(--accent); }
+
+    .footer-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .nav-btn { text-decoration: none; padding: 12px 22px; border: 1px solid var(--border); color: #f4efe6; font-family: 'Oswald', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-btn:hover { background: var(--accent); color: #09090b; }
+    @media (max-width: 900px) {
+      .profile-hero, .gallery-grid, .facts-panel ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html#tripulacion" class="back-link">← Volver a Treasure Voyage</a>
+    <nav class="member-switcher">
+      <a href="hongjoong.html" class="member-pill ">Hongjoong</a><a href="seonghwa.html" class="member-pill ">Seonghwa</a><a href="yunho.html" class="member-pill ">Yunho</a><a href="yeosang.html" class="member-pill active">Yeosang</a><a href="san.html" class="member-pill ">San</a><a href="mingi.html" class="member-pill ">Mingi</a><a href="wooyoung.html" class="member-pill ">Wooyoung</a><a href="jongho.html" class="member-pill ">Jongho</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="profile-hero">
+      <div class="portrait-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/20230715_ATEEZ_Yeosang.jpg/800px-20230715_ATEEZ_Yeosang.jpg" alt="Yeosang de ATEEZ" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80';" />
+      </div>
+      <div>
+        <span class="kicker">Camarote 04 · Horizonte de Mármol · Barítono & Drones</span>
+        <h1>Yeosang</h1>
+        <p class="full-name">Kang Yeo-sang (강여상)</p>
+        <p class="quote">“La calma más profunda es la que guarda el golpe más limpio.”</p>
+        <div class="meta-grid">
+          <div><label>Posición</label><span>Vocalista · Bailarín · Visual</span></div>
+          <div><label>Nacimiento</label><span>15 de junio de 1999</span></div>
+          <div><label>Origen</label><span>Pohang, Corea del Sur</span></div>
+          <div><label>MBTI · Estatura · ANITEEZ</label><span>ISFP · 174 cm · HETmongi</span></div>
+        </div>
+        <p class="bio">Dueño de uno de los timbres barítonos más distintivos de la cuarta generación del K-pop. Yeosang aporta profundidad sonora y una presencia visual de escultura. Su crecimiento artístico a lo largo de las eras ha sido uno de los más admirados por los fans.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Galería de Yeosang</h2>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/20230715_ATEEZ_Yeosang.jpg/800px-20230715_ATEEZ_Yeosang.jpg" alt="Yeosang — Perfil escultórico · Timbre barítono" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80';" />
+          <figcaption>Perfil escultórico · Timbre barítono</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/20230715_ATEEZ_Yeosang_2.jpg/800px-20230715_ATEEZ_Yeosang_2.jpg" alt="Yeosang — Mirada serena · Archivo fotográfico" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80';" />
+          <figcaption>Mirada serena · Archivo fotográfico</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Yeosang — Acústica y contraste · Escena" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80';" />
+          <figcaption>Acústica y contraste · Escena</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="facts-panel">
+      <h2>Curiosidades & Datos de Bitácora</h2>
+      <ul>
+          <li>Fue MC oficial de The Show durante más de dos años.</li>
+          <li>Es fanático de los drones y suele filmar tomas aéreas en viajes.</li>
+          <li>Mantiene una amistad de años con Wooyoung desde su etapa previa al debut.</li>
+          <li>Su humor seco y respuestas inesperadas son un clásico de las entrevistas.</li>
+          <li>Le encanta el café y las rutinas tranquilas.</li>
+      </ul>
+    </section>
+
+    <div class="footer-nav">
+      <a href="yunho.html" class="nav-btn">← Anterior: Yunho</a>
+      <a href="san.html" class="nav-btn">Siguiente: San →</a>
+    </div>
+  </main>
+</body>
+</html>
